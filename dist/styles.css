@@ -705,3 +705,16 @@ h2 { text-wrap: balance; font: 400 clamp(40px, 5.4vw, 76px)/1.02 var(--serif); m
   .site-header .brand-logo { height: 34px; }
   .site-header .brand-name { font-size: clamp(18px, 5.6vw, 29px); letter-spacing: -1px; }
 }
+
+/* Imagens não podem ser selecionadas nem arrastadas como se fossem texto */
+img, picture, svg, video, canvas, iframe {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  user-drag: none;
+  -webkit-touch-callout: none;
+}
+img::selection, picture::selection, svg::selection, svg *::selection, video::selection, canvas::selection {
+  background: transparent;
+}
