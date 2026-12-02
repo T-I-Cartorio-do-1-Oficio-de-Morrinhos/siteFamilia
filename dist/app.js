@@ -51,6 +51,67 @@
     artist.addEventListener("close", () => { document.body.classList.remove("dialog-open"); artistBtn.focus(); });
   }
 
+  // Memórias: visualizador de fotos (mesmo do site do Auditório)
+  const photoDialog = document.getElementById("photo-dialog");
+  const photoItems = [...document.querySelectorAll(".memories .gallery-item")];
+  if (photoDialog && photoItems.length && typeof photoDialog.showModal === "function") {
+    const photos = photoItems.map((item) => {
+      const img = item.querySelector("img");
+      return {
+        src: img.dataset.full || img.getAttribute("src"),
+        alt: img.alt,
+        caption: item.querySelector("figcaption").firstChild.textContent.trim(),
+        trigger: item.querySelector(".photo-button"),
+      };
+    });
+    const large = photoDialog.querySelector(".lightbox-image");
+    let pos = 0;
+    let lastTrigger;
+    const render = () => {
+      const photo = photos[pos];
+      large.decoding = "async";
+      large.src = photo.src;
+      large.alt = photo.alt;
+      photoDialog.querySelector(".lightbox-caption").textContent = photo.caption;
+      photoDialog.querySelector(".lightbox-counter").textContent =
+        `${String(pos + 1).padStart(2, "0")} / ${String(photos.length).padStart(2, "0")}`;
+    };
+    const move = (dir) => { pos = (pos + dir + photos.length) % photos.length; render(); };
+    photos.forEach((photo, i) => photo.trigger.addEventListener("click", () => {
+      pos = i;
+      lastTrigger = photo.trigger;
+      render();
+      photoDialog.showModal();
+      document.body.classList.add("dialog-open");
+      photoDialog.querySelector(".lightbox-close").focus();
+    }));
+    photoDialog.querySelector(".lightbox-close").addEventListener("click", () => photoDialog.close());
+    photoDialog.querySelector(".lightbox-prev").addEventListener("click", () => move(-1));
+    photoDialog.querySelector(".lightbox-next").addEventListener("click", () => move(1));
+    photoDialog.addEventListener("close", () => {
+      document.body.classList.remove("dialog-open");
+      if (lastTrigger) lastTrigger.focus({ preventScroll: true });
+    });
+    photoDialog.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); move(e.key === "ArrowLeft" ? -1 : 1); }
+    });
+    photoDialog.addEventListener("click", (e) => {
+      if (e.target === photoDialog || e.target.classList.contains("lightbox-stage")) photoDialog.close();
+    });
+    let touch;
+    const stage = photoDialog.querySelector(".lightbox-stage");
+    stage.addEventListener("touchstart", (e) => {
+      if (e.touches.length === 1) touch = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+    }, { passive: true });
+    stage.addEventListener("touchend", (e) => {
+      if (!touch || !e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - touch.x;
+      const dy = e.changedTouches[0].clientY - touch.y;
+      touch = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) move(dx < 0 ? 1 : -1);
+    }, { passive: true });
+  }
+
   // Rolagem: cabeçalho, barra de leitura e paralaxe
   const progress = document.querySelector(".reading-progress");
   const parallax = [...document.querySelectorAll("[data-parallax]")];

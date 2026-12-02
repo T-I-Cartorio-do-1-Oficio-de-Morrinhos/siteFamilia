@@ -718,3 +718,86 @@ img, picture, svg, video, canvas, iframe {
 img::selection, picture::selection, svg::selection, svg *::selection, video::selection, canvas::selection {
   background: transparent;
 }
+
+/* ---------- 03 Memórias (desde 02/12/2026; modelo das Memórias do Auditório, nas cores da Família) ---------- */
+.memories {
+  position: relative; overflow: hidden; padding: clamp(90px, 12vw, 170px) 0; color: var(--paper);
+  background: radial-gradient(70% 60% at 0% 0%, rgba(149, 82, 81, 0.24), transparent 70%), var(--navy);
+}
+.memories > .wrap { position: relative; }
+.gallery-arch {
+  position: absolute; right: -60px; top: clamp(60px, 8vw, 110px); width: 360px; height: 420px;
+  border: 1px solid var(--marsala-light); border-radius: 180px 180px 0 0; opacity: 0.35; pointer-events: none;
+}
+.gallery-arch::after { content: ""; position: absolute; inset: 25px 25px -1px; border: 1px solid var(--marsala-light); border-radius: inherit; }
+.memories .chapter { color: var(--marsala-light); }
+.gallery-intro h2 { max-width: 900px; }
+.gallery-intro h2 em { color: var(--marsala-light); }
+.gallery-intro > p { font-size: 17px; color: rgba(244, 239, 233, 0.72); margin-top: -6px; }
+.gallery-tools {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin: 40px 0 28px; padding-top: 18px; border-top: 1px solid rgba(201, 140, 137, 0.28);
+}
+#gallery-count, .gallery-help { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(244, 239, 233, 0.6); }
+.gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px 24px; }
+.gallery-item { min-width: 0; }
+.gallery-item:nth-child(even) { margin-top: 48px; }
+.photo-button {
+  display: block; width: 100%; padding: 0; overflow: hidden; position: relative; aspect-ratio: 4 / 5.4;
+  background: var(--navy-light); border-radius: 4px; box-shadow: 0 30px 60px -36px rgba(0, 0, 0, 0.9);
+}
+.photo-button img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; transition: transform 0.75s var(--ease); }
+.photo-button:hover img { transform: scale(1.045); }
+.photo-button::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(201, 140, 137, 0); transition: box-shadow 0.4s; pointer-events: none; }
+.photo-button:hover::after { box-shadow: inset 0 0 0 1px rgba(201, 140, 137, 0.6); }
+.expand-icon {
+  position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--marsala); color: #fff; transition: transform 0.3s;
+}
+.expand-icon svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.photo-button:hover .expand-icon { transform: rotate(7deg); }
+.gallery-item figcaption { font: 400 22px/1.2 var(--serif); padding-top: 14px; display: flex; justify-content: space-between; gap: 10px; }
+.gallery-item figcaption span { font: 500 11px/2 var(--sans); color: var(--marsala-light); letter-spacing: 0.12em; }
+
+/* Visualizador de fotos */
+.lightbox {
+  background: rgba(11, 20, 30, 0.97); color: var(--paper); border: 0; max-width: none; max-height: none;
+  width: 100%; height: 100dvh; padding: 20px clamp(16px, 3vw, 50px); position: fixed; inset: 0; margin: 0; overflow: hidden;
+}
+.lightbox[open] { display: flex; flex-direction: column; animation: fade-in 0.25s ease; }
+.lightbox::backdrop { background: #08111a; }
+.lightbox-top { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-shrink: 0; }
+.lightbox-counter { font-size: 12px; letter-spacing: 0.15em; color: var(--marsala-light); }
+.icon-button {
+  width: 48px; height: 48px; display: grid; place-items: center; flex-shrink: 0;
+  border: 1px solid rgba(201, 140, 137, 0.4); border-radius: 50%; transition: background 0.2s, border-color 0.2s;
+}
+.icon-button:hover { background: rgba(149, 82, 81, 0.35); border-color: var(--marsala-light); }
+.icon-button svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.lightbox-stage { display: flex; align-items: center; justify-content: center; gap: 25px; min-height: 0; flex: 1; padding-block: 20px; touch-action: pan-y; }
+.lightbox-image { display: block; min-width: 0; max-width: calc(100% - 150px); max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 3px; }
+.lightbox-caption { font: 400 27px/1.2 var(--serif); text-align: center; flex-shrink: 0; }
+.lightbox-hint { font-size: 11px; text-align: center; color: rgba(244, 239, 233, 0.55); margin: 13px 0 4px; flex-shrink: 0; }
+
+@media (max-width: 900px) {
+  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 20px; }
+  .gallery-arch { right: -90px; width: 220px; height: 320px; border-radius: 110px 110px 0 0; opacity: 0.22; }
+}
+@media (max-width: 560px) {
+  .gallery-intro > p { font-size: 16px; }
+  .gallery-help { display: none; }
+  .gallery { gap: 26px 14px; }
+  .gallery-item:nth-child(even) { margin-top: 30px; }
+  .gallery-item figcaption { font-size: 18px; padding-top: 10px; flex-direction: column; gap: 0; }
+  .gallery-item figcaption span { order: -1; line-height: 1.6; }
+  .expand-icon { width: 32px; height: 32px; top: 8px; right: 8px; }
+  .expand-icon svg { width: 15px; height: 15px; }
+  .lightbox { padding: 12px 16px max(16px, env(safe-area-inset-bottom)); }
+  .lightbox-stage { position: relative; padding-block: 20px 72px; gap: 0; }
+  .lightbox-image { max-width: 100%; }
+  .lightbox-prev, .lightbox-next { position: absolute; bottom: 7px; width: 46px; height: 46px; }
+  .lightbox-prev { left: calc(50% - 60px); }
+  .lightbox-next { right: calc(50% - 60px); }
+  .lightbox-caption { font-size: 24px; margin-top: 14px; }
+  .lightbox-hint { font-size: 12px; }
+}
