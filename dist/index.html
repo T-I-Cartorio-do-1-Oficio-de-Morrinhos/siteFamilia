@@ -53,6 +53,7 @@
         <nav class="main-nav" id="principal" aria-label="Navegação principal">
           <a href="#obra-de-arte">A obra de arte</a>
           <a href="#familia">A família</a>
+          <a href="#memorias">Memórias</a>
           <a href="#valores">Valores</a>
         </nav>
       </div>
@@ -206,10 +207,56 @@
         </div>
       </section>
 
+      <!-- Memórias -->
+      <section class="memories" id="memorias" aria-labelledby="memorias-title">
+        <div class="gallery-arch" aria-hidden="true"></div>
+        <div class="wrap">
+          <p class="chapter reveal"><span>03</span> Memórias</p>
+          <div class="gallery-intro reveal">
+            <h2 id="memorias-title">Momentos que guardam a força do <em>lar.</em></h2>
+            <p>Encontros da família ao redor da obra de arte.</p>
+          </div>
+          <div class="gallery-tools reveal">
+            <span id="gallery-count">4 memórias</span>
+            <span class="gallery-help">Toque em uma foto para ampliar</span>
+          </div>
+          <div class="gallery">
+            <figure class="gallery-item reveal" style="--i: 0">
+              <button class="photo-button" type="button" data-photo="0" aria-label="Ampliar foto: Diante da obra de arte">
+                <img src="./assets/memoria-1-900.webp" srcset="./assets/memoria-1-500.webp 500w, ./assets/memoria-1-900.webp 900w" sizes="(max-width: 560px) calc(100vw - 40px), (max-width: 900px) 45vw, 25vw" data-full="./assets/memoria-1-hd.webp" width="500" height="750" alt="A família reunida ao redor da obra de arte, sob o pergolado" loading="lazy" decoding="async" />
+                <span class="expand-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" /></svg></span>
+              </button>
+              <figcaption>Diante da obra de arte <span>01</span></figcaption>
+            </figure>
+            <figure class="gallery-item reveal" style="--i: 1">
+              <button class="photo-button" type="button" data-photo="1" aria-label="Ampliar foto: Laços de família">
+                <img src="./assets/memoria-2-900.webp" srcset="./assets/memoria-2-500.webp 500w, ./assets/memoria-2-900.webp 900w" sizes="(max-width: 560px) calc(100vw - 40px), (max-width: 900px) 45vw, 25vw" data-full="./assets/memoria-2-hd.webp" width="500" height="750" alt="O casal com os dois filhos, em um dia de sol entre as palmeiras" loading="lazy" decoding="async" />
+                <span class="expand-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" /></svg></span>
+              </button>
+              <figcaption>Laços de família <span>02</span></figcaption>
+            </figure>
+            <figure class="gallery-item reveal" style="--i: 2">
+              <button class="photo-button" type="button" data-photo="2" aria-label="Ampliar foto: Gerações reunidas">
+                <img src="./assets/memoria-3-900.webp" srcset="./assets/memoria-3-500.webp 500w, ./assets/memoria-3-900.webp 900w" sizes="(max-width: 560px) calc(100vw - 40px), (max-width: 900px) 45vw, 25vw" data-full="./assets/memoria-3-hd.webp" width="500" height="667" alt="A família, com os avós, ao lado da obra de arte no escritório" loading="lazy" decoding="async" />
+                <span class="expand-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" /></svg></span>
+              </button>
+              <figcaption>Gerações reunidas <span>03</span></figcaption>
+            </figure>
+            <figure class="gallery-item reveal" style="--i: 3">
+              <button class="photo-button" type="button" data-photo="3" aria-label="Ampliar foto: O abraço que nos representa">
+                <img src="./assets/memoria-4-900.webp" srcset="./assets/memoria-4-500.webp 500w, ./assets/memoria-4-900.webp 900w" sizes="(max-width: 560px) calc(100vw - 40px), (max-width: 900px) 45vw, 25vw" data-full="./assets/memoria-4-hd.webp" width="500" height="667" alt="O casal ao lado da obra de arte, sobre o tronco de raiz" loading="lazy" decoding="async" />
+                <span class="expand-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" /></svg></span>
+              </button>
+              <figcaption>O abraço que nos representa <span>04</span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
       <!-- Valores + fecho -->
       <section class="values-section" id="valores" aria-labelledby="valores-title">
         <div class="wrap">
-          <p class="chapter reveal"><span>03</span> Valores</p>
+          <p class="chapter reveal"><span>04</span> Valores</p>
           <h2 id="valores-title" class="reveal">Firmes nos princípios, <em>constantes no amor.</em></h2>
           <ul class="values">
             <li class="reveal" style="--i: 0">Respeito</li>
@@ -228,6 +275,26 @@
         </div>
       </section>
     </main>
+
+    <dialog class="lightbox" id="photo-dialog" aria-label="Fotografias ampliadas">
+      <div class="lightbox-top">
+        <span class="lightbox-counter" aria-live="polite"></span>
+        <button class="lightbox-close icon-button" type="button" aria-label="Fechar fotografia">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+        </button>
+      </div>
+      <div class="lightbox-stage">
+        <button class="lightbox-prev icon-button" type="button" aria-label="Fotografia anterior">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
+        </button>
+        <img class="lightbox-image" alt="" />
+        <button class="lightbox-next icon-button" type="button" aria-label="Próxima fotografia">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+        </button>
+      </div>
+      <p class="lightbox-caption" aria-live="polite"></p>
+      <p class="lightbox-hint">Deslize para explorar · Esc para fechar</p>
+    </dialog>
 
     <dialog class="plaque-dialog" id="placa" aria-labelledby="placa-titulo">
       <button class="plaque-close" type="button" data-plaque-close aria-label="Fechar a placa">
