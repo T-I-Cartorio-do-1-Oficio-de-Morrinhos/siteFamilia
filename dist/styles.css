@@ -831,3 +831,10 @@ img::selection, picture::selection, svg::selection, svg *::selection, video::sel
   .tribute-video-frame { width: min(100%, 380px); min-width: 0; border-radius: 200px 200px 14px 14px; }
   .tribute-video-frame video { border-radius: 190px 190px 8px 8px; }
 }
+
+/* Zoom nas fotos ampliadas (03/12/2026) */
+#photo-dialog .lightbox-stage { touch-action: none; overflow: hidden; }
+#photo-dialog .lightbox-stage > button { z-index: 2; }
+#photo-dialog .lightbox-image { cursor: zoom-in; transform-origin: center; }
+#photo-dialog .lightbox-stage.is-zoomed .lightbox-image { cursor: grab; will-change: transform; }
+#photo-dialog .lightbox-stage.is-zoomed .lightbox-image:active { cursor: grabbing; }
